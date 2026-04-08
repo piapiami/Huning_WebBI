@@ -1,0 +1,66 @@
+# ===== Python =====
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.venv/
+venv/
+*.egg
+dist/
+
+# ===== Node.js =====
+node_modules/
+factory-bi-web/dist/
+factory-bi-web/node_modules/
+
+# ===== Logs =====
+log/
+logs/
+*.log
+factory-bi-api/logs/
+
+# ===== IDE =====
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ===== OS =====
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# ===== Documentation (local) =====
+doc/
+factory-bi-api/docs/
+factory-bi-web/docs/
+
+# ===== Backup =====
+Backup/
+
+# ===== Deployment & Installers =====
+Web_depoly_20260205/
+Web_depoly_20260205.zip
+2026.7z
+VC_redist.x64.exe
+python-3.12.8-amd64.exe
+msodbcsql.msi
+msodbcsql (1).msi
+httpPlatformHandler_amd64.msi
+
+# ===== Database backup =====
+QDAS_DATA/
+
+# ===== App data (local config with credentials) =====
+factory-bi-api/App_Data/
+
+# ===== Debug/test scripts =====
+factory-bi-api/debug_island_count.py
+factory-bi-api/verify_workorder.py
+
+# ===== Prototype =====
+factory-bi-web/prototype/
+
+# ===== Environment =====
+.env
+.env.*

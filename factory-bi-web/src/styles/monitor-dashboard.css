@@ -1,0 +1,2219 @@
+/* Monitor Dashboard Styles - New Modern Layout */
+
+/* CSS Variables for theming - extends existing theme */
+.monitor-dashboard {
+  --md-bg-1: #070f2d;
+  --md-bg-2: #0c1b4b;
+  --md-bg-3: #071636;
+  --md-ink-1: #eef7fb;
+  --md-ink-2: #c5d6dd;
+  --md-ink-3: #8ca3ad;
+  --md-accent-1: #16fa24;
+  --md-accent-2: #fabe23;
+  --md-accent-3: #fa2518;
+  --md-accent-4: #3d7bff;
+  --md-panel: #0a1842;
+  --md-panel-2: #0c1e52;
+  --md-stroke: rgba(96, 138, 255, 0.18);
+  --md-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+  --md-radius: 18px;
+}
+
+.monitor-dashboard.light-theme {
+  --md-bg-1: #f8fafc;
+  --md-bg-2: #eef2f6;
+  --md-bg-3: #ffffff;
+  --md-ink-1: #0f172a;
+  --md-ink-2: #334155;
+  --md-ink-3: #64748b;
+  --md-accent-4: #2563eb;
+  --md-panel: rgba(255, 255, 255, 0.9);
+  --md-panel-2: rgba(248, 250, 252, 0.95);
+  --md-stroke: rgba(15, 23, 42, 0.1);
+  --md-shadow: 0 16px 32px rgba(15, 23, 42, 0.12);
+}
+
+.monitor-dashboard {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 10% 10%, rgba(41, 211, 255, 0.2), transparent 40%),
+    radial-gradient(circle at 85% 0%, rgba(61, 123, 255, 0.2), transparent 45%),
+    linear-gradient(145deg, var(--md-bg-1), var(--md-bg-2) 55%, var(--md-bg-3));
+  color: var(--md-ink-1);
+  font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+}
+
+.monitor-dashboard.light-theme {
+  background:
+    radial-gradient(circle at 10% 10%, rgba(14, 165, 164, 0.12), transparent 38%),
+    radial-gradient(circle at 80% 0%, rgba(37, 99, 235, 0.12), transparent 42%),
+    linear-gradient(145deg, var(--md-bg-1), var(--md-bg-2) 55%, var(--md-bg-3));
+}
+
+.md-page {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 8px 12px;
+  height: 100%;
+}
+
+/* Fullscreen mode - 优化布局，确保所有内容完整显示无需滚动 */
+.monitor-dashboard.fullscreen {
+  height: 100vh;
+  overflow: hidden;
+}
+
+.monitor-dashboard.fullscreen .md-page {
+  max-width: none;
+  padding: 4px 8px;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.monitor-dashboard.fullscreen .md-layout {
+  flex: 1;
+  overflow: hidden;
+  min-height: 0;
+  gap: 8px;
+}
+
+.monitor-dashboard.fullscreen .md-stack {
+  height: 100%;
+  overflow: hidden;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* 全屏模式下左侧卡片紧凑布局 - KPI固定高度，Islands和Devices按比例分配剩余空间 */
+.monitor-dashboard.fullscreen .md-card {
+  flex-shrink: 0;
+}
+
+.monitor-dashboard.fullscreen .md-card-kpi {
+  padding: 8px 12px;
+  flex: 0 0 auto; /* KPI 不参与弹性分配 */
+}
+
+.monitor-dashboard.fullscreen .md-card-islands {
+  flex: 2 1 0;  /* 工艺岛概览占 2/5 的弹性空间 */
+  min-height: 120px;
+  max-height: 40vh; /* 不超过40%视口高度 */
+  overflow: hidden; /* 卡片级别裁切，内部 md-island-grid 负责滚动 */
+  display: flex;
+  flex-direction: column;
+}
+
+.monitor-dashboard.fullscreen .md-card-devices {
+  flex: 3 1 0;  /* 设备状态表占 3/5 的弹性空间 */
+  min-height: 150px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.monitor-dashboard.fullscreen .md-island-grid {
+  overflow-y: auto;
+  min-height: 0;
+  flex: 1;
+  padding-right: 4px;
+}
+
+.monitor-dashboard.fullscreen .md-card-devices .md-device-table-scroll {
+  flex: 1;
+  min-height: 0;
+  max-height: none !important;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.monitor-dashboard.fullscreen .md-island {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+.monitor-dashboard.fullscreen .md-island-group {
+  overflow: visible; /* 移除裁切，让状态标签和展开ICON完整显示 */
+}
+
+/* 全屏模式工艺岛自动轮播 - 隐藏滚动条 */
+.md-island-grid-carousel {
+  overflow-y: auto;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge */
+  scroll-behavior: smooth;
+}
+.md-island-grid-carousel::-webkit-scrollbar {
+  display: none; /* Chrome/Safari */
+}
+
+.monitor-dashboard.fullscreen .md-island-status-row {
+  display: flex !important;
+  visibility: visible;
+  opacity: 1;
+}
+
+/* 全屏模式下右侧状态分布卡片填满高度 */
+.monitor-dashboard.fullscreen .md-card-status-distribution {
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 8px 12px;
+}
+
+/* 全屏模式下三个区域均分高度 */
+.monitor-dashboard.fullscreen .md-status-content {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.monitor-dashboard.fullscreen .md-timeline-section,
+.monitor-dashboard.fullscreen .md-status-table-section,
+.monitor-dashboard.fullscreen .md-device-pies-section,
+.monitor-dashboard.fullscreen .md-oee-trend-section,
+.monitor-dashboard.fullscreen .md-status-calendar-section {
+  flex: 1;
+  min-height: 60px;
+  max-height: none; /* 移除固定最大高度，让flex自动分配 */
+  overflow: hidden;
+}
+
+/* Header */
+.md-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  padding: 16px 20px;
+  background: var(--md-panel);
+  border: 1px solid var(--md-stroke);
+  border-radius: var(--md-radius);
+}
+
+.monitor-dashboard:not(.light-theme) .md-header {
+  background: #0a1842;
+  border-color: rgba(67, 126, 255, 0.28);
+  box-shadow:
+    0 8px 16px rgba(3, 12, 40, 0.35),
+    0 0 0 1px rgba(67, 126, 255, 0.14);
+}
+
+.monitor-dashboard.light-theme .md-header {
+  background: rgba(255, 255, 255, 0.95);
+  border-color: rgba(15, 23, 42, 0.1);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+}
+
+.md-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.md-brand h1 {
+  margin: 0;
+  font-size: 18px;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.md-brand p {
+  margin: 0;
+  color: var(--md-ink-3);
+  font-size: 12px;
+}
+
+/* Compact header without filter bar */
+.md-header.md-header-compact {
+  padding: 12px 20px;
+  margin-bottom: 12px;
+}
+
+.md-theme-toggle {
+  background: rgba(9, 24, 60, 0.5);
+  border: 1px solid var(--md-stroke);
+  color: var(--md-ink-2);
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.md-theme-toggle:hover {
+  border-color: var(--md-accent-4);
+  background: rgba(9, 24, 60, 0.7);
+  color: var(--md-ink-1);
+}
+
+.monitor-dashboard.light-theme .md-theme-toggle {
+  background: rgba(248, 250, 252, 0.8);
+  color: var(--md-ink-2);
+}
+
+.monitor-dashboard.light-theme .md-theme-toggle:hover {
+  background: rgba(241, 245, 249, 0.95);
+  color: var(--md-ink-1);
+}
+
+/* Layout */
+.md-layout {
+  display: grid;
+  grid-template-columns: 2fr 1.1fr;
+  gap: 18px;
+}
+
+.md-stack {
+  display: grid;
+  gap: 18px;
+}
+
+/* Card */
+.md-card {
+  background: var(--md-panel);
+  border: 1px solid var(--md-stroke);
+  border-radius: var(--md-radius);
+  padding: 18px;
+  box-shadow: var(--md-shadow);
+  backdrop-filter: blur(6px);
+}
+
+.monitor-dashboard:not(.light-theme) .md-card {
+  border-color: rgba(67, 126, 255, 0.28);
+  box-shadow:
+    0 22px 40px rgba(3, 12, 40, 0.55),
+    0 0 0 1px rgba(67, 126, 255, 0.14),
+    0 0 24px rgba(41, 211, 255, 0.12);
+}
+
+.md-card h2 {
+  margin: 0 0 14px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--md-ink-3);
+}
+
+/* KPI Grid */
+.md-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.md-kpi {
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--md-panel-2);
+  border: 1px solid var(--md-stroke);
+}
+
+.md-kpi .label {
+  color: var(--md-ink-3);
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+
+.md-kpi .value {
+  font-family: "Rajdhani", sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.md-kpi .delta {
+  font-size: 11px;
+  color: var(--md-ink-2);
+}
+
+.accent-running { color: var(--md-accent-1); }
+.accent-waiting { color: var(--md-accent-2); }
+.accent-alarm { color: var(--md-accent-3); }
+.accent-oee { color: var(--md-accent-4); }
+
+/* Island Grid */
+.md-island-grid {
+  display: grid;
+  gap: 10px;
+}
+
+.md-island-group {
+  border-radius: 16px;
+  border: 1px solid transparent;
+  overflow: hidden;
+}
+
+.monitor-dashboard:not(.light-theme) .md-island-group {
+  border-color: rgba(67, 126, 255, 0.18);
+  box-shadow: 0 0 18px rgba(41, 211, 255, 0.12);
+}
+
+.md-island-toggle {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  user-select: none;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  list-style: none;
+}
+
+.md-island-toggle::-webkit-details-marker {
+  display: none;
+}
+
+.md-island {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--md-stroke);
+  background: rgba(9, 20, 27, 0.65);
+}
+
+.monitor-dashboard.light-theme .md-island {
+  background: #f8fafc;
+  border-color: rgba(148, 163, 184, 0.4);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+}
+
+.md-island .name {
+  font-weight: 600;
+}
+
+.md-island .meta {
+  color: var(--md-ink-3);
+  font-size: 12px;
+}
+
+.md-bars {
+  display: grid;
+  gap: 6px;
+}
+
+.md-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.monitor-dashboard.light-theme .md-bar {
+  background: rgba(15, 23, 42, 0.12);
+}
+
+.md-bar span {
+  display: block;
+  height: 100%;
+}
+
+/* 堆叠条形图 - 显示多种状态 */
+.md-bar.md-bar-stacked {
+  display: flex;
+  flex-direction: row;
+}
+
+.md-bar.md-bar-stacked span {
+  display: block;
+  height: 100%;
+  flex-shrink: 0;
+}
+
+/* 工艺岛状态行 */
+.md-island-status-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.md-status-label {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+.md-status-label.running {
+  color: var(--md-accent-1);
+  background: rgba(22, 250, 36, 0.15);
+}
+
+.md-status-label.waiting {
+  color: var(--md-accent-2);
+  background: rgba(250, 190, 35, 0.15);
+}
+
+.md-status-label.alarm {
+  color: var(--md-accent-3);
+  background: rgba(250, 37, 24, 0.15);
+}
+
+
+.md-chevron {
+  margin-left: auto;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid var(--md-stroke);
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  color: var(--md-ink-3);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+details[open] .md-chevron {
+  color: var(--md-ink-1);
+}
+
+/* Island Devices */
+.md-island-devices {
+  padding: 10px 12px 12px;
+  background: rgba(9, 20, 27, 0.4);
+  border: 1px solid var(--md-stroke);
+  border-top: none;
+  border-radius: 0 0 14px 14px;
+  display: grid;
+  gap: 8px;
+}
+
+.monitor-dashboard.light-theme .md-island-devices {
+  background: rgba(248, 250, 252, 0.9);
+  border-color: rgba(148, 163, 184, 0.35);
+}
+
+
+.md-device-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 10px;
+  align-items: center;
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.monitor-dashboard.light-theme .md-device-row {
+  background: rgba(15, 23, 42, 0.04);
+}
+
+.md-device-row small {
+  color: var(--md-ink-3);
+}
+
+/* Device Table */
+.md-device-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  table-layout: fixed;
+}
+
+.md-device-table th,
+.md-device-table td {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--md-stroke);
+  text-align: left;
+  vertical-align: middle;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.md-device-table th {
+  color: var(--md-ink-3);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.md-history-btn {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 8px;
+  border: 1px solid rgba(186, 230, 253, 0.75);
+  background: rgba(56, 189, 248, 0.1);
+  color: #e0f2fe;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+  transition: all 0.18s ease;
+  cursor: pointer;
+}
+
+.md-history-btn:hover {
+  background: rgba(56, 189, 248, 0.18);
+  border-color: rgba(224, 242, 254, 0.95);
+  color: #f0f9ff;
+}
+
+.md-history-btn:focus-visible {
+  outline: 2px solid rgba(56, 189, 248, 0.6);
+  outline-offset: 1px;
+}
+
+.md-history-icon {
+  width: 15px;
+  height: 15px;
+  filter: drop-shadow(0 0 2px rgba(125, 211, 252, 0.45));
+}
+
+.md-history-icon path {
+  stroke: #e0f2fe;
+}
+
+.md-history-icon circle {
+  fill: #e0f2fe;
+}
+
+.md-col-center {
+  text-align: center !important;
+}
+
+.md-col-history {
+  width: 72px;
+}
+
+.monitor-dashboard.fullscreen .md-col-history {
+  width: 64px;
+}
+
+.monitor-dashboard.fullscreen .md-history-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+}
+
+.monitor-dashboard.fullscreen .md-history-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.monitor-dashboard.light-theme .md-history-btn {
+  border-color: rgba(14, 116, 144, 0.45);
+  background: rgba(56, 189, 248, 0.12);
+  color: #075985;
+}
+
+.monitor-dashboard.light-theme .md-history-icon path {
+  stroke: #075985;
+}
+
+.monitor-dashboard.light-theme .md-history-icon circle {
+  fill: #075985;
+}
+
+.monitor-dashboard.light-theme .md-history-icon {
+  filter: none;
+}
+
+/* Status Pills */
+.md-status-pill {
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  display: inline-block;
+}
+
+.md-pill-running {
+  background: rgba(22, 250, 36, 0.16);
+  color: var(--md-accent-1);
+  border: 1px solid rgba(22, 250, 36, 0.35);
+}
+
+.md-pill-waiting {
+  background: rgba(250, 190, 35, 0.16);
+  color: var(--md-accent-2);
+  border: 1px solid rgba(250, 190, 35, 0.35);
+}
+
+.md-pill-alarm {
+  background: rgba(250, 37, 24, 0.16);
+  color: var(--md-accent-3);
+  border: 1px solid rgba(250, 37, 24, 0.35);
+}
+
+.md-pill-no-data {
+  background: rgba(148, 163, 184, 0.2);
+  color: #94a3b8;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+}
+
+
+/* Timeline */
+.md-timeline {
+  display: grid;
+  gap: 8px;
+}
+
+.md-timeline-row {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 10px;
+  align-items: center;
+}
+
+.md-timeline-bar {
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  display: flex;
+}
+
+.monitor-dashboard.light-theme .md-timeline-bar {
+  background: rgba(15, 23, 42, 0.12);
+}
+
+.md-timeline-bar .running {
+  background: var(--md-accent-1);
+  box-shadow: inset 0 0 8px rgba(22, 250, 36, 0.55);
+}
+
+.md-timeline-bar .waiting {
+  background: var(--md-accent-2);
+  box-shadow: inset 0 0 8px rgba(250, 190, 35, 0.45);
+}
+
+.md-timeline-bar .alarm {
+  background: var(--md-accent-3);
+  box-shadow: inset 0 0 8px rgba(250, 37, 24, 0.5);
+}
+
+
+/* Legend */
+.md-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+  color: var(--md-ink-3);
+  font-size: 11px;
+}
+
+.md-legend i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+
+/* Loading */
+.md-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  color: var(--md-ink-3);
+}
+
+/* Auto-scroll indicator */
+.md-scroll-indicator {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--md-ink-3);
+  margin-left: 12px;
+  padding: 2px 8px;
+  background: rgba(61, 123, 255, 0.15);
+  border-radius: 4px;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+/* Device table scroll container */
+.md-device-table-scroll {
+  overflow: hidden;
+  scroll-behavior: smooth;
+  padding: 0;
+}
+
+.md-device-table col.md-col-device {
+  width: 14%;
+}
+
+.md-device-table col.md-col-island {
+  width: 12%;
+}
+
+.md-device-table col.md-col-status {
+  width: 15%;
+}
+
+.md-device-table col.md-col-duration {
+  width: 15%;
+}
+
+.md-device-table col.md-col-oee {
+  width: 8%;
+}
+
+.md-device-table col.md-col-plan {
+  width: 10%;
+}
+
+.md-device-table col.md-col-workorder {
+  width: 8%;
+}
+
+.md-device-table col.md-col-history {
+  width: 18%;
+}
+
+.md-device-table-scroll .md-device-table {
+  border-top: none;
+}
+
+.md-device-table-scroll .md-device-table tbody tr {
+  height: 44px;
+}
+
+/* Timeline enhancements */
+.md-timeline-header {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 130px 8px 0;
+  color: var(--md-ink-3);
+  font-size: 11px;
+}
+
+.md-timeline-time-label {
+  font-weight: 500;
+}
+
+.md-timeline-device-name {
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 100px;
+  max-width: 120px;
+}
+
+.md-timeline-bar-container {
+  flex: 1;
+  height: 18px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.04);
+  overflow: hidden;
+  display: flex;
+  position: relative;
+}
+
+.monitor-dashboard.light-theme .md-timeline-bar-container {
+  background: rgba(15, 23, 42, 0.08);
+}
+
+.md-timeline-segment {
+  height: 100%;
+  min-width: 2px;
+  transition: opacity 0.2s ease;
+  cursor: pointer;
+  border-right: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.md-timeline-segment:last-child {
+  border-right: none;
+}
+
+.md-timeline-segment:hover {
+  opacity: 0.8;
+  filter: brightness(1.1);
+}
+
+/* Timeline tooltip - 使用固定的高对比度颜色，不依赖主题变量 */
+.md-timeline-tooltip {
+  background: #1e293b; /* 深蓝灰色背景 */
+  border: 1px solid #475569;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 12px;
+  line-height: 1.6;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+  color: #f1f5f9; /* 浅色文字，确保高对比度 */
+  font-weight: 500;
+}
+
+.monitor-dashboard.light-theme .md-timeline-tooltip {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  color: #1e293b; /* 深色文字 */
+}
+
+/* Status Distribution Card full height - 三个区域均分高度 */
+.md-card-status-distribution {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.md-card-status-distribution > h2 {
+  flex-shrink: 0;
+}
+
+.md-card-status-distribution > .md-legend {
+  flex-shrink: 0;
+}
+
+/* 内容区域容器 - 三个区域均分 */
+.md-status-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  gap: 12px;
+}
+
+.md-card-status-distribution .md-timeline-section,
+.md-card-status-distribution .md-status-table-section,
+.md-card-status-distribution .md-device-pies-section,
+.md-card-status-distribution .md-oee-trend-section,
+.md-card-status-distribution .md-status-calendar-section {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.md-card-status-distribution .md-timeline {
+  flex: 1;
+  overflow-y: hidden;
+  min-height: 0;
+}
+
+.md-card-status-distribution .md-device-pies {
+  flex: 1;
+  overflow-y: hidden;
+  min-height: 0;
+}
+
+.md-card-status-distribution .md-oee-trend-chart {
+  flex: 1;
+  min-height: 100px;
+}
+
+/* Auto-scroll timeline */
+.md-timeline-scroll {
+  scroll-behavior: smooth;
+}
+
+/* Scroll indicator in header */
+.md-scroll-indicator {
+  font-size: 12px;
+  font-weight: normal;
+  color: var(--md-accent-2);
+  margin-left: 12px;
+  padding: 2px 8px;
+  background: rgba(var(--md-accent-2-rgb, 252, 196, 25), 0.15);
+  border-radius: 10px;
+}
+
+/* Pie chart section */
+.md-pie-section {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--md-stroke);
+}
+
+.md-pie-chart {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.md-pie-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px 16px;
+  flex: 1;
+}
+
+.md-pie-stat {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--md-text-secondary);
+}
+
+.md-pie-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Legend at top */
+.md-legend-top {
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--md-stroke);
+}
+
+/* Legend inline - 用于饼图区域header */
+.md-legend-inline {
+  display: inline-flex;
+  gap: 10px;
+  margin-left: 12px;
+  margin-top: 0;
+  font-size: 11px;
+  color: var(--md-ink-3);
+}
+
+.md-legend-inline i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 4px;
+}
+
+/* 饼图header左侧容器 */
+.md-pies-header-left {
+  display: flex;
+  align-items: center;
+}
+
+/* Timeline section - 均分高度 */
+.md-timeline-section {
+  border-bottom: 1px solid var(--md-stroke);
+  padding-bottom: 8px;
+}
+
+.md-timeline-section .md-timeline-header {
+  flex-shrink: 0;
+}
+
+/* 设备状态表格区域 */
+.md-status-table-section {
+  border-bottom: 1px solid var(--md-stroke);
+  padding-bottom: 8px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.md-status-table-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 0;
+  flex-shrink: 0;
+}
+
+.md-status-table-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--md-ink-2);
+}
+
+.md-status-table-info {
+  font-size: 11px;
+  color: var(--md-ink-3);
+}
+
+.md-status-table-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden; /* 隐藏滚动条，使用自动轮播 */
+  padding: 0 4px 4px; /* 防止轮播内容被边框截断 */
+}
+
+.md-status-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.md-status-table-row {
+  border-bottom: 1px solid var(--md-stroke);
+}
+
+.md-status-table-row:last-child {
+  border-bottom: none;
+}
+
+/* 第一列：设备编号 */
+.md-status-table-device {
+  width: 80px;
+  padding: 8px 4px;
+  vertical-align: middle;
+}
+
+.md-device-code {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--md-ink-1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+}
+
+/* 第二列：状态直方图 */
+.md-status-table-bars {
+  padding: 6px 8px;
+  vertical-align: middle;
+}
+
+.md-horizontal-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.md-h-bar-row {
+  height: 14px;
+  background: var(--md-panel-3);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.md-h-bar {
+  height: 100%;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 4px;
+  min-width: 0;
+  transition: width 0.3s ease;
+}
+
+.md-h-bar-label {
+  font-size: 10px;
+  font-weight: 600;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  white-space: nowrap;
+}
+
+/* 第三列：设备图标 */
+.md-status-table-icon {
+  width: 50px;
+  padding: 8px 4px;
+  vertical-align: middle;
+  text-align: center;
+}
+
+.md-device-icon {
+  width: 32px;
+  height: 32px;
+  margin: 0 auto;
+  color: var(--md-ink-3);
+}
+
+.md-device-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Device pie charts section - 每页3个饼图，均分高度和宽度 */
+.md-device-pies-section {
+  padding: 4px 0;
+  display: flex;
+  flex-direction: column;
+  border-bottom: 1px solid var(--md-stroke);
+}
+
+.md-device-pies-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--md-ink-3);
+  flex-shrink: 0;
+}
+
+/* 饼图网格 - 3个饼图均分宽度和高度 */
+.md-device-pies-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  flex: 1;
+  min-height: 0;
+  align-items: stretch;
+  overflow: visible; /* 确保标签不被裁剪 */
+}
+
+/* 饼图项目 - 使用相对定位容纳内部元素 */
+.md-device-pie-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  padding: 16px 12px;
+  border-radius: 8px;
+  background: var(--md-panel-2);
+  border: 1px solid var(--md-stroke);
+  transition: all 0.2s;
+  min-height: 0;
+  position: relative;
+  overflow: visible; /* 确保标签不被裁剪 */
+}
+
+.md-device-pie-item:hover {
+  background: rgba(61, 123, 255, 0.1);
+  border-color: var(--md-accent-4);
+}
+
+/* 饼图翻页动画 */
+@keyframes pieSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateX(40px) scale(0.85);
+  }
+  60% {
+    opacity: 1;
+    transform: translateX(-5px) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.md-pie-animate {
+  animation: pieSlideIn 0.5s ease-out forwards;
+  opacity: 0;
+}
+
+/* 饼图容器 - 包含饼图和内部统计 */
+.md-device-pie-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  aspect-ratio: 1; /* 保持正方形 */
+  overflow: visible; /* 确保标签不被裁剪 */
+}
+
+/* SVG饼图样式 */
+.md-pie-svg {
+  width: 100%;
+  height: 100%;
+  max-width: 240px;
+  max-height: 240px;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.15));
+  overflow: visible; /* 确保标签不被裁剪 */
+}
+
+/* 设备名称 - 顶部居中 */
+.md-device-pie-name-top {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--md-ink-1);
+  text-align: center;
+  margin-bottom: 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 环形图 - 居中显示 */
+.md-ring-chart-center {
+  width: 130px;
+  height: 130px;
+  margin: 0 auto;
+  flex-shrink: 0;
+}
+
+/* 底部水平图例 */
+.md-ring-legend-bottom {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.md-ring-legend-item-h {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.md-ring-legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.md-ring-legend-pct {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--md-ink-2);
+}
+
+/* 保留旧的CSS饼图样式以防需要 */
+.md-device-pie-chart {
+  width: 100%;
+  height: 100%;
+  max-width: 180px;
+  max-height: 180px;
+  border-radius: 50%;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* 饼图百分比标签容器 - 覆盖整个饼图区域 */
+.md-device-pie-labels {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* 扇形区域中心的百分比标签 */
+.pie-slice-label {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffffff;
+  text-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.9),
+    0 0 4px rgba(0, 0, 0, 0.7),
+    1px 1px 2px rgba(0, 0, 0, 0.8);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* 不同状态的标签样式 - 可选添加背景 */
+.pie-slice-label.running {
+  /* 绿色扇形区域 */
+}
+
+.pie-slice-label.waiting {
+  /* 黄色扇形区域 */
+}
+
+.pie-slice-label.alarm {
+  /* 红色扇形区域 */
+}
+
+
+/* 保留旧样式以防其他地方使用 */
+.md-device-pie-inner-stats {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.md-device-pie-inner-stats .pie-inner-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--md-ink-1);
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-bottom: 4px;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+.md-device-pie-inner-stats .pie-inner-values {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  max-width: 140px;
+}
+
+.md-device-pie-inner-stats .pie-inner-stat {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 4px;
+  border-radius: 3px;
+  color: #ffffff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8), 0 0 6px rgba(0, 0, 0, 0.5);
+}
+
+.md-device-pie-inner-stats .pie-inner-stat.running {
+  background: rgba(22, 250, 36, 0.3);
+}
+
+.md-device-pie-inner-stats .pie-inner-stat.waiting {
+  background: rgba(250, 190, 35, 0.3);
+}
+
+.md-device-pie-inner-stats .pie-inner-stat.alarm {
+  background: rgba(250, 37, 24, 0.3);
+}
+
+
+/* 设备名称显示在饼图下方 */
+.md-device-pie-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--md-ink-1);
+  text-align: center;
+  margin-top: 6px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* OEE Trend Chart - 均分高度，确保X轴可见 */
+.md-oee-trend-section {
+  padding-top: 8px;
+  display: flex;
+  flex-direction: column;
+  overflow: visible;
+}
+
+.md-oee-trend-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.md-oee-trend-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--md-ink-3);
+}
+
+.md-oee-trend-device-name {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--md-ink-1);
+  text-align: center;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.md-oee-trend-legend {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  font-size: 11px;
+  color: var(--md-ink-3);
+  margin-top: 8px;
+  padding-top: 8px;
+}
+
+.md-oee-trend-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.md-oee-trend-legend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: transparent;
+  border: 2px solid;
+}
+
+.md-oee-nav-btn {
+  padding: 4px 12px;
+  font-size: 12px;
+  background: var(--md-surface);
+  border: 1px solid var(--md-stroke);
+  border-radius: 4px;
+  color: var(--md-text-secondary);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.md-oee-nav-btn:hover:not(:disabled) {
+  background: var(--md-surface-hover, rgba(255, 255, 255, 0.1));
+  color: var(--md-text-primary);
+}
+
+.md-oee-nav-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.md-oee-trend-chart {
+  flex: 1;
+  min-height: 80px;
+  position: relative;
+  padding-bottom: 24px; /* 为X轴标签预留空间 */
+}
+
+.md-oee-loading,
+.md-oee-no-data {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--md-text-secondary);
+  font-size: 13px;
+}
+
+.md-oee-chart-container {
+  display: flex;
+  height: 100%;
+  min-height: 0;
+}
+
+.md-oee-y-axis {
+  width: 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--md-text-secondary);
+  text-align: right;
+  padding-right: 6px;
+  padding-bottom: 24px; /* 与X轴对齐 */
+  flex-shrink: 0;
+}
+
+.md-oee-chart-area {
+  flex: 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.md-oee-grid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 24px; /* 为X轴预留空间 */
+}
+
+.md-oee-grid-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--md-stroke);
+  opacity: 0.5;
+}
+
+.md-oee-line-chart {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 24px; /* 为X轴预留空间 */
+  width: 100%;
+  height: calc(100% - 24px);
+}
+
+.md-oee-x-axis {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding-top: 4px;
+  font-size: 10px;
+  color: var(--md-text-secondary);
+}
+
+.md-oee-x-axis span {
+  cursor: pointer;
+}
+
+.md-oee-x-axis span:hover {
+  color: var(--md-text-primary);
+}
+
+/* Responsive - Full screen adaptive design */
+
+/* Large screens (2560x1440 and above) */
+@media (min-width: 2000px) {
+  .md-fullscreen .md-layout {
+    gap: 32px;
+  }
+  .md-fullscreen .md-kpi-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+  }
+  .md-fullscreen .md-device-pies {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .md-fullscreen .md-kpi-card {
+    padding: 24px;
+  }
+  .md-fullscreen .md-kpi-value {
+    font-size: 2.5rem;
+  }
+}
+
+/* Extra large screens (4K - 3840x2160) */
+@media (min-width: 3000px) {
+  .md-fullscreen .md-layout {
+    gap: 48px;
+  }
+  .md-fullscreen .md-kpi-grid {
+    gap: 32px;
+  }
+  .md-fullscreen .md-device-pies {
+    grid-template-columns: repeat(8, 1fr);
+  }
+  .md-fullscreen .md-kpi-value {
+    font-size: 3rem;
+  }
+  .md-fullscreen .md-card h2 {
+    font-size: 1.2rem;
+  }
+}
+
+/* Standard responsive breakpoints */
+@media (max-width: 1600px) {
+  .md-device-pies {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 1100px) {
+  .md-layout {
+    grid-template-columns: 1fr;
+  }
+  .md-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .md-device-pies {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  /* 日历视图中等屏幕优化 */
+  .md-calendar-date-header {
+    min-width: 50px;
+    font-size: 11px;
+  }
+  .md-calendar-cell {
+    min-width: 50px;
+  }
+}
+
+@media (max-width: 700px) {
+  .md-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+  .md-timeline-row {
+    grid-template-columns: 1fr;
+  }
+  .md-island {
+    grid-template-columns: 1fr;
+  }
+  .md-device-pies {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .md-oee-trend-header {
+    flex-direction: column;
+    gap: 8px;
+  }
+  /* 日历视图在小屏幕上优化 */
+  .md-calendar-date-header {
+    min-width: 45px;
+    font-size: 10px;
+  }
+  .md-calendar-cell {
+    min-width: 45px;
+    height: 32px;
+  }
+  .md-calendar-device-name {
+    width: 60px;
+    min-width: 60px;
+    font-size: 10px;
+  }
+  /* 弹窗在移动端优化 */
+  .md-calendar-modal {
+    width: 95%;
+    max-width: none;
+  }
+  .md-calendar-modal-bar-group {
+    min-width: 40px;
+  }
+  .md-calendar-modal-bar-stack {
+    width: 35px;
+  }
+}
+
+/* Full screen specific styles */
+.md-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  overflow: auto;
+  padding: clamp(16px, 2vw, 32px);
+}
+
+.md-fullscreen .md-layout {
+  grid-template-columns: minmax(350px, 1fr) minmax(500px, 2fr);
+  gap: clamp(16px, 2vw, 32px);
+  height: calc(100vh - clamp(32px, 4vw, 64px));
+}
+
+.md-fullscreen .md-left-column,
+.md-fullscreen .md-right-column {
+  overflow: auto;
+}
+
+/* Prevent distortion - use flexible units */
+.md-layout {
+  grid-template-columns: minmax(300px, 1fr) minmax(400px, 2fr);
+}
+
+.md-kpi-grid {
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+
+.md-island {
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+/* Status Calendar View */
+.md-status-calendar-section {
+  padding-top: 8px;
+  display: flex;
+  flex-direction: column;
+  overflow: visible;
+  flex: 1;
+  min-height: 0;
+}
+
+.md-calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  flex-shrink: 0;
+  gap: 12px;
+}
+
+.md-calendar-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--md-ink-3);
+}
+
+.md-calendar-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.md-calendar-date-input {
+  padding: 2px 6px;
+  font-size: 11px;
+  border: 1px solid var(--md-stroke);
+  border-radius: 4px;
+  background: var(--md-panel-1);
+  color: var(--md-ink-1);
+  width: 110px;
+}
+
+.md-calendar-date-input:focus {
+  outline: none;
+  border-color: var(--md-accent-1);
+}
+
+.md-calendar-date-separator {
+  color: var(--md-ink-3);
+  font-size: 11px;
+}
+
+.md-calendar-content {
+  flex: 1;
+  /* 允许滚动但隐藏滚动条 */
+  overflow-y: auto;
+  overflow-x: hidden;
+  min-height: 0;
+  /* 5行 × (46px行高 + 2px间距) = 240px，确保完整显示5行 */
+  max-height: calc(5 * (46px + 2px));
+  /* 滚动对齐 */
+  scroll-snap-type: y mandatory;
+}
+
+.md-calendar-loading,
+.md-calendar-no-data {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--md-ink-3);
+  font-size: 12px;
+}
+
+.md-calendar-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.md-calendar-header-row {
+  display: flex;
+  gap: 4px;
+  background: var(--md-panel-1);
+  z-index: 10;
+  padding-bottom: 8px;
+  flex-shrink: 0;
+}
+
+.md-calendar-device-header {
+  width: 80px;
+  min-width: 80px;
+  font-size: 11px;
+  color: #ffffff;
+  padding: 6px 4px;
+  text-align: center;
+  font-weight: 500;
+}
+
+.md-calendar-date-header {
+  flex: 1;
+  min-width: 60px;
+  font-size: 12px;
+  color: #ffffff;
+  text-align: center;
+  padding: 6px 2px;
+  font-weight: 500;
+}
+
+.md-calendar-row {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  height: 46px;
+  min-height: 46px;
+  flex-shrink: 0;
+  /* 滚动对齐，确保每行完整显示 */
+  scroll-snap-align: start;
+}
+
+.md-calendar-device-name {
+  width: 80px;
+  min-width: 80px;
+  font-size: 11px;
+  color: var(--md-ink-2);
+  padding: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.md-calendar-cell {
+  flex: 1;
+  min-width: 60px;
+  height: 40px;
+  display: flex;
+  align-items: stretch;
+  border-radius: 6px;
+  background: var(--md-panel-2);
+  transition: all 0.2s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.md-calendar-cell:hover {
+  transform: scale(1.03);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.md-calendar-cell.highlighted {
+  box-shadow: 0 0 0 2px var(--md-accent-1), 0 4px 12px rgba(0, 0, 0, 0.3);
+  transform: scale(1.05);
+  z-index: 2;
+}
+
+/* 颜色占比填充样式 */
+.md-calendar-cell-fill {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.md-cell-segment {
+  height: 100%;
+  transition: width 0.3s ease;
+}
+
+.md-cell-segment.running {
+  background: var(--md-accent-1);
+}
+
+.md-cell-segment.waiting {
+  background: var(--md-accent-2);
+}
+
+.md-cell-segment.alarm {
+  background: var(--md-accent-3);
+}
+
+
+.md-calendar-legend {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  font-size: 10px;
+  color: var(--md-ink-3);
+  margin-top: 8px;
+  padding-top: 8px;
+  flex-shrink: 0;
+}
+
+.md-calendar-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.md-calendar-legend i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+/* Calendar in fullscreen mode */
+.monitor-dashboard.fullscreen .md-status-calendar-section {
+  flex: 1;
+  min-height: 60px;
+  max-height: none;
+  overflow: hidden;
+}
+
+.monitor-dashboard.fullscreen .md-calendar-content {
+  /* 允许滚动但隐藏滚动条 */
+  overflow-y: auto;
+  overflow-x: hidden;
+  max-height: none;
+  /* 确保显示完整的行数 */
+  scroll-snap-type: y mandatory;
+}
+
+/* 隐藏滚动条但保持滚动功能 */
+.monitor-dashboard.fullscreen .md-calendar-content::-webkit-scrollbar {
+  display: none;
+}
+
+.monitor-dashboard.fullscreen .md-calendar-content {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* 每行对齐到滚动位置 */
+.monitor-dashboard.fullscreen .md-calendar-row {
+  scroll-snap-align: start;
+}
+
+.md-card-status-distribution .md-status-calendar-section {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.md-card-status-distribution .md-calendar-content {
+  flex: 1;
+  min-height: 100px;
+  /* 允许滚动但隐藏滚动条 */
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* 隐藏滚动条 */
+.md-calendar-content::-webkit-scrollbar {
+  display: none;
+}
+
+.md-calendar-content {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* 日历详情弹窗样式 */
+.md-calendar-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+}
+
+.md-calendar-modal {
+  background: #ffffff;
+  border-radius: 8px;
+  width: 90%;
+  max-width: 800px;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.md-calendar-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.md-calendar-modal-header h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #1e88e5;
+}
+
+.md-calendar-modal-close {
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: #6b7280;
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+}
+
+.md-calendar-modal-close:hover {
+  color: #374151;
+}
+
+.md-calendar-modal-body {
+  padding: 20px;
+  overflow: auto;
+}
+
+.md-calendar-modal-time-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.md-calendar-modal-time-label {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.md-calendar-modal-time-value {
+  font-size: 13px;
+  color: #374151;
+}
+
+.md-calendar-modal-time-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.md-calendar-modal-date-input {
+  padding: 4px 8px;
+  font-size: 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  color: #374151;
+}
+
+.md-calendar-modal-adjust-btn {
+  padding: 6px 12px;
+  font-size: 12px;
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  color: #374151;
+  cursor: pointer;
+}
+
+.md-calendar-modal-adjust-btn:hover {
+  background: #f3f4f6;
+}
+
+.md-calendar-modal-legend {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.md-calendar-modal-legend-label {
+  color: #374151;
+}
+
+.md-calendar-modal-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.md-calendar-modal-legend i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+}
+
+.md-calendar-modal-chart {
+  display: flex;
+  height: 300px;
+  border: 1px solid #e5e7eb;
+  border-radius: 4px;
+  overflow: hidden;
+  cursor: grab;
+  user-select: none;
+}
+
+.md-calendar-modal-chart:active {
+  cursor: grabbing;
+}
+
+.md-calendar-modal-yaxis {
+  width: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 10px 8px;
+  background: #f9fafb;
+  border-right: 1px solid #e5e7eb;
+}
+
+.md-calendar-modal-yaxis-label {
+  font-size: 11px;
+  color: #6b7280;
+  text-align: right;
+}
+
+.md-calendar-modal-bars {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 10px 16px;
+  overflow-x: auto;
+  transition: transform 0.1s ease;
+}
+
+.md-calendar-modal-bar-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 60px;
+  flex-shrink: 0;
+}
+
+.md-calendar-modal-bar-stack {
+  width: 50px;
+  height: 240px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  border-radius: 4px 4px 0 0;
+  overflow: hidden;
+  background: #e5e7eb;
+}
+
+.md-calendar-modal-bar {
+  width: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  min-height: 0;
+}
+
+.md-calendar-modal-bar.running {
+  background: #4ade80;
+}
+
+.md-calendar-modal-bar.waiting {
+  background: #facc15;
+}
+
+.md-calendar-modal-bar.alarm {
+  background: #f87171;
+}
+
+
+.md-calendar-modal-bar-label {
+  font-size: 10px;
+  color: #374151;
+  font-weight: 600;
+  text-shadow: 0 0 2px rgba(255,255,255,0.8);
+}
+
+.md-calendar-modal-bar-date {
+  margin-top: 8px;
+  font-size: 11px;
+  color: #6b7280;
+}
